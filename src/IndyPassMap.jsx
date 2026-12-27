@@ -121,6 +121,10 @@ const resorts = [
   { name: "Marble Mountain", location: "Steady Brook, NL", lat: 48.9482, lng: -57.8310, vertical: 1700, trails: 43, night: true, xc: false, driveTime: 985, website: "https://skimarble.com/" },  // new for 2026-27
 ];
 
+// Adjust OSM drive times to better match real-world driving
+// OSM uses posted speed limits which overestimate by ~22%
+const adjustDriveTime = (osmMinutes) => Math.round(osmMinutes * 0.78);
+
 const IndyPassMap = () => {
   const [selectedResort, setSelectedResort] = useState(null);
   const [filter, setFilter] = useState('all');
@@ -261,12 +265,6 @@ const IndyPassMap = () => {
   // Wait, I need to be careful about the variable names.
   // The original code has `const resorts = [...]`.
   // I should rename the static list to `staticResorts` or similar, and initialize state with it.
-
-  // Adjust OSM drive times to better match real-world driving
-  // OSM uses posted speed limits which overestimate by ~22%
-  const adjustDriveTime = (osmMinutes) => {
-    return Math.round(osmMinutes * 0.78);
-  };
 
   const getTimeColor = (minutes) => {
     if (minutes <= 60) return '#22c55e';
